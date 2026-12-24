@@ -1,0 +1,25 @@
+{
+  "uid": "demo-availability",
+  "title": "Service Scrape Availability",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "browser",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Targets up",
+      "type": "timeseries",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 10},
+      "targets": [{"expr": "up", "refId": "A", "legendFormat": "{{job}}"}]
+    },
+    {
+      "id": 2,
+      "title": "Scrape duration (seconds)",
+      "type": "timeseries",
+      "datasource": {"type": "prometheus", "uid": "prometheus"},
+      "gridPos": {"x": 0, "y": 10, "w": 24, "h": 8},
+      "targets": [{"expr": "scrape_duration_seconds", "refId": "A", "legendFormat": "{{job}}"}]
+    }
+  ]
+}
